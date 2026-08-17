@@ -45,7 +45,7 @@ A Jupyter notebook describing the structure of the data and demonstrating how to
 
 This table can be found in csv form [here](https://github.com/MetOffice/ASDI-CMIP6-DCPP-hindcast/blob/main/variable_descriptions.csv).
 
-| Table id | Variable Name | Frequency | Dimensions | Standard Name | Long Name | Comment | Modeling Realm | Units | Positive | Cell Methods | Cell Measures |
+| Table id | Variable Name | Frequency | Dimensions | CF Standard Name | Long Name | Comment | Modeling Realm | Units | Positive | Cell Methods | Cell Measures |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
 | AERday | zg500 | day | longitude latitude time p500 | geopotential_height | Geopotential Height at 500hPa | geopotential height on the 500 hPa surface | aerosol | m |  | area: time: mean | area: areacella |
 | Amon | clt | mon | longitude latitude time | cloud_area_fraction | Total Cloud Cover Percentage | Total cloud area fraction (reported as a percentage) for the whole atmospheric column, as seen from the surface or the top of the atmosphere. Includes both large-scale and convective cloud. | atmos | % |  | area: time: mean | area: areacella |
@@ -109,3 +109,28 @@ This table can be found in csv form [here](https://github.com/MetOffice/ASDI-CMI
 | day | tasmin | day | longitude latitude time height2m | air_temperature | Daily Minimum Near-Surface Air Temperature | minimum near-surface (usually, 2 meter) air temperature (add cell_method attribute 'time: min') | atmos | K |  | area: mean time: minimum | area: areacella |
 | day | uas | day | longitude latitude time height10m | eastward_wind | Eastward Near-Surface Wind | Eastward component of the near-surface (usually, 10 meters) wind | atmos | m s-1 |  | area: time: mean | area: areacella |
 | day | vas | day | longitude latitude time height10m | northward_wind | Northward Near-Surface Wind | Northward component of the near surface wind | atmos | m s-1 |  | area: time: mean | area: areacella |
+
+Notes
+ * Table id: indicates the grouping of the variables. These groups are usually organised by realm and frequency
+ * variable Name: the variable label used in naming of the files and the data variable within the files.
+ * frequency: The frequency of the output, i.e. day = daily means, mon = monthly means
+ * dimensions: data dimensions and coordinates
+    * longitude: longitude (degrees)
+    * latitude: latitude (degrees)
+    * time : time (days since 1850 in 360_day calendar)
+    * p500: coordinate (no associated axis in data) indicating variable is for the 500 hPa pressure level
+    * p850: coordinate indicating variable is for the 850 hPa pressure level
+    * plev19: 19 pressure levels
+    * height2m: coordinate indicating variable corresponds to around 2m above surface
+    * height10m: coordinate indicating variable corresponds to around 10m above surface
+    * olevel: ocean model levels (depth)
+    * typesi: coordinate indicating data relates to sea ice
+ * CF Standard Name: the CF standard name for the variable (see [here](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#standard-name)(
+ * Long name: a longer description that might be useful as a plot title
+ * Comment: another description
+ * Modeling Realm: an assignment of variables to the model component that usually produces them.
+ * Units: units of the data
+ * Positive: indicates what the sign of the data means, e.g. variable `rsds` (surface downwelling shortwave radiation) has positive set to `down` indicating that positive numbers are a flux of radiation (sunlight) into the surface.
+ * cell methods: description of the processing that has been done to the data. All varibles here include "time:mean" indicating that these are time averages rather than samples.
+ * cell measures: the variable needed to compute averages for a particular property. The example notebook shows how to load and use these for averaging
+
