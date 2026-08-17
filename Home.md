@@ -45,7 +45,7 @@ A Jupyter notebook describing the structure of the data and demonstrating how to
 
 This table can be found in csv form [here](https://github.com/MetOffice/ASDI-CMIP6-DCPP-hindcast/blob/main/variable_descriptions.csv).
 
-| Table | Variable Name | Frequency | Dimensions | Standard Name | Long Name | Comment | Modeling Realm | Units | Positive | Cell Methods | Cell Measures |
+| Table id | Variable Name | Frequency | Dimensions | Standard Name | Long Name | Comment | Modeling Realm | Units | Positive | Cell Methods | Cell Measures |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
 | AERday | zg500 | day | longitude latitude time p500 | geopotential_height | Geopotential Height at 500hPa | geopotential height on the 500 hPa surface | aerosol | m |  | area: time: mean | area: areacella |
 | Amon | clt | mon | longitude latitude time | cloud_area_fraction | Total Cloud Cover Percentage | Total cloud area fraction (reported as a percentage) for the whole atmospheric column, as seen from the surface or the top of the atmosphere. Includes both large-scale and convective cloud. | atmos | % |  | area: time: mean | area: areacella |
